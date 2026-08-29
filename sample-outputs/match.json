@@ -1,0 +1,8 @@
+{
+  "poNumber": "CI4PO05788",
+  "status": "mismatch",
+  "reasons": [
+    { "code": "invoice_date_after_po_date", "invoiceNumber": "IN25MH2504251" }
+  ],
+  "totals": { "poQuantity": 2037, "grnQuantity": 1302, "invoiceQuantity": 1947 }
+}

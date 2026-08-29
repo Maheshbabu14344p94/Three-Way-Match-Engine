@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Three-Way Match Engine API
+  version: 1.0.0
+  description: Procurement reconciliation API for Purchase Orders, GRNs, Invoices and SKU Master data.
+servers:
+  - url: http://localhost:4000/api
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      security: []
+      summary: Login using assignment mock authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Token returned }
+        '400': { description: Missing credentials }
+  /documents/upload:
+    post:
+      summary: Upload and parse a PO, GRN or Invoice
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, documentType]
+              properties:
+                file: { type: string, format: binary }
+                documentType: { type: string, enum: [po, grn, invoice] }
+      responses:
+        '201': { description: Document persisted }
+        '422': { description: Extraction/validation failure }
+  /documents:
+    get:
+      summary: List documents
+      parameters:
+        - { name: type, in: query, schema: { type: string, enum: [po, grn, invoice] } }
+        - { name: poNumber, in: query, schema: { type: string } }
+      responses: { '200': { description: Document list } }
+  /documents/{id}:
+    get:
+      summary: Get a document by id
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Document }, '404': { description: Not found } }
+  /documents/{id}/file:
+    get:
+      summary: Stream original uploaded file
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Original PDF/image } }
+  /match/{poNumber}:
+    get:
+      summary: Recompute the three-way match from current database state
+      parameters: [{ name: poNumber, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Match result }, '404': { description: No documents } }
+  /summary/{poNumber}:
+    get:
+      summary: Return summary card/table data
+      parameters: [{ name: poNumber, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Summary result } }
+  /masters/sku:
+    get:
+      summary: List SKU masters
+      responses: { '200': { description: SKU list } }
+    post:
+      summary: Create SKU master
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SkuMasterInput' }
+      responses: { '201': { description: Created }, '409': { description: Duplicate ERP code } }
+  /masters/sku/{id}:
+    get:
+      summary: Get SKU master
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: SKU }, '404': { description: Not found } }
+    patch:
+      summary: Update SKU master
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SkuMasterInput' }
+      responses: { '200': { description: Updated } }
+    delete:
+      summary: Delete SKU master
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Deleted } }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    SkuMasterInput:
+      type: object
+      required: [skuErpCode, name]
+      properties:
+        skuErpCode: { type: string }
+        name: { type: string }
+        eanCode: { type: string }
+        hsnCode: { type: string }
+        uom: { type: string }
+        agreedRate: { type: number, nullable: true }
+        mrp: { type: number, nullable: true }
+        priceTolerance: { type: number, default: 0.05 }

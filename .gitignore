@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+coverage/
+.env
+.env.local
+*.log
+backend/uploads/*
+!backend/uploads/.gitkeep
+.DS_Store
+Thumbs.db
+
+.env.local
+
+frontend/app/page.broken.tsx
+
+frontend/app/page.sku-master-backup.tsx

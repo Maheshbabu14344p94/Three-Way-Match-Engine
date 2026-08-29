@@ -1,0 +1,39 @@
+{
+  "poNumber": "CI4PO05788",
+  "poAmount": 995278.28,
+  "totalInvoiced": 780426.87,
+  "totalReceived": 780426.40,
+  "cumulativeInvoicedQuantity": 4705,
+  "cumulativeReceivedQuantity": 4705,
+  "pendingDelivery": 640,
+  "currentStatus": "mismatch",
+  "rows": [
+    {
+      "document": "IN25MH2504251",
+      "type": "Invoice",
+      "date": "2026-03-24",
+      "cumulativeInvoicedQuantity": 4705,
+      "cumulativeReceivedQuantity": 4705,
+      "pendingDelivery": 640,
+      "status": "mismatch"
+    },
+    {
+      "document": "CI4000020234",
+      "type": "GRN",
+      "date": "2026-03-24",
+      "cumulativeInvoicedQuantity": 4705,
+      "cumulativeReceivedQuantity": 4705,
+      "pendingDelivery": 640,
+      "status": "mismatch"
+    },
+    {
+      "document": "Current Status",
+      "type": "Status",
+      "date": null,
+      "cumulativeInvoicedQuantity": 4705,
+      "cumulativeReceivedQuantity": 4705,
+      "pendingDelivery": 640,
+      "status": "mismatch"
+    }
+  ]
+}

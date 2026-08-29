@@ -1,0 +1,9 @@
+{
+  "poNumber": "CI4PO05788",
+  "poDate": "2026-03-17",
+  "vendorName": "M/s AFP",
+  "items": [
+    { "itemCode": "11423", "description": "Cheesy Spicy Veg Momos 24.0 Pieces", "quantity": 50, "unitRate": 220.762, "mrp": 305, "hsnCode": "19022010", "uom": "Pieces" },
+    { "itemCode": "11797", "description": "Meatigo Hot Wings 250.0 g", "quantity": 75, "unitRate": 126.667, "mrp": 175, "hsnCode": "02071400", "uom": "g" }
+  ]
+}
